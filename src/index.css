@@ -1,0 +1,12 @@
+:root{
+    --body-bg: #E2E8F0;
+    --header-bg:  #FFFFFF;
+    --content-bg: #F1F5F9;
+    --border-color: #E2E8F0;
+    --text-color: #0F172A;
+    --text-p: #64748b;
+    --input-color: #94A3B8;
+    --card-bg: #f1f5f9;
+    --dark-mode: none;
+    --light-mode: block;
+}
