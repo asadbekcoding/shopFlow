@@ -130,11 +130,11 @@ header {
       width: 280px;
       height: 100vh;
       background-color: var(--header-bg);
-      padding: 30px 15px;
+      padding: 30px 15px 70px 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      .men{
+      .top{
         display: flex;
         flex-direction: column;
         gap: 30px;

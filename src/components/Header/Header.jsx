@@ -89,7 +89,7 @@ const Header = ({ search, setSearch, onLogout, hiDark }) => {
         <div className={style["sidebar"]} onClick={() => setOpen(false)}>
           <div className={style["sidebar_drawer"]} onClick={(e) => e.stopPropagation()}
           >
-            <div className={style['men']}>
+            <div className={style['top']}>
 
               <div className={style["logo_text"]}>
                 <a href="#">
