@@ -32,7 +32,7 @@ function LoginPage({ onLogin }) {
       <div className={style["login_card"]}>
         <div className={style["header"]}>
           <div className={style["logo_icon"]}>
-            <img src="../src/assets/images/desktop/logo.svg" alt="logo" />
+            <img src="./images/logo.svg" alt="logo" />
           </div>
           <h2>Kirish</h2>
         </div>

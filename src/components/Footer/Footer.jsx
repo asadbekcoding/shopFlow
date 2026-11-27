@@ -7,7 +7,7 @@ function Footer() {
       <div className={style["footer_logo"]}>
         <div className={style["logo_text"]}>
           <a href="#"> 
-          <img src="../src/assets/images/desktop/logo.svg" alt="no-foto" /> 
+          <img src="/images/logo.svg" alt="no-foto" /> 
           <h1>ShopFlow</h1>
           </a>
         </div>
