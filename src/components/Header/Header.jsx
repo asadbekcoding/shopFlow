@@ -1,8 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import style from "./Header.module.scss";
 
 const Header = ({ search, setSearch, onLogout, hiDark }) => {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "auto";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [open]);
 
   return (
     <header>
@@ -79,40 +87,38 @@ const Header = ({ search, setSearch, onLogout, hiDark }) => {
 
       {open && (
         <div className={style["sidebar"]} onClick={() => setOpen(false)}>
-          <div
-            className={style["sidebar_drawer"]}
-            onClick={(e) => e.stopPropagation()}
+          <div className={style["sidebar_drawer"]} onClick={(e) => e.stopPropagation()}
           >
-            <div className={style["logo_text"]}>
-              <a href="#">
-                <img src="/images/logo.svg" alt="no-foto" />
-                <h1>ShopFlow</h1>
-              </a>
-              <div className={style["close"]}>
-                <button
-                  className={style["close_btn"]}
-                  onClick={() => setOpen(false)}
-                >
-                  ✕
-                </button>
+            <div className={style['men']}>
+
+              <div className={style["logo_text"]}>
+                <a href="#">
+                  <img src="/images/logo.svg" alt="no-foto" />
+                  <h1>ShopFlow</h1>
+                </a>
+                <div className={style["close"]}>
+                  <button
+                    className={style["close_btn"]}
+                    onClick={() => setOpen(false)}
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
-            </div>
-
-            <div className={style["line"]}></div>
-
-            <div className={style["account_name"]}>
-              <img src="/images/userAvatar.svg" alt="no-foto" />
-              <h3>Emily J.</h3>
-            </div>
-
-            <div onClick={hiDark} className={style["dark_mode"]}>
-              <div className={style["day"]}>
-                <img src="/images/month.svg" alt="no-foto" />
-                <p>Dark Mode</p>
+              <div className={style["line"]}></div>
+              <div className={style["account_name"]}>
+                <img src="/images/userAvatar.svg" alt="no-foto" />
+                <h3>Emily J.</h3>
               </div>
-              <div className={style["night"]}>
-                <img src="/images/sun.svg" alt="no-foto" />
-                <p>Light Mode</p>
+              <div onClick={hiDark} className={style["dark_mode"]}>
+                <div className={style["day"]}>
+                  <img src="/images/month.svg" alt="no-foto" />
+                  <p>Dark Mode</p>
+                </div>
+                <div className={style["night"]}>
+                  <img src="/images/sun.svg" alt="no-foto" />
+                  <p>Light Mode</p>
+                </div>
               </div>
             </div>
 

@@ -1,41 +1,40 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
-body{
-    font-family: Inter;
-    background: var(--body-bg);
-    // user-select: none;
+body {
+  font-family: Inter;
+  background: var(--body-bg);
+  user-select: none;
 }
 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    // outline: 2px solid blue;    
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-a{
-    text-decoration: none;
+a {
+  text-decoration: none;
 }
 
-li{
-    list-style: none;
+li {
+  list-style: none;
 }
 
-button, input{
-    font-family: Inter;
-    border: none;
-    outline: none;
-    background-color: transparent;
+button,
+input {
+  font-family: Inter;
+  border: none;
+  outline: none;
+  background-color: transparent;
 }
 
-
-body.dark{
-    --body-bg: #0f1117;
-    --header-bg: #161922;
-    --text-color: #FFFFFF;
-    --content-bg: #0f1117;
-    --border-color: #262b38;
-    --card-bg: #1e293b;
-    --dark-mode: block;
-    --light-mode: none;
+body.dark {
+  --body-bg: #0f1117;
+  --header-bg: #161922;
+  --text-color: #ffffff;
+  --content-bg: #0f1117;
+  --border-color: #262b38;
+  --card-bg: #1e293b;
+  --dark-mode: block;
+  --light-mode: none;
 }
