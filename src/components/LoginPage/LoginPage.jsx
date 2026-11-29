@@ -2,7 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import style from "./LoginPage.module.scss";
 
-function LoginPage({ onLogin }) {
+const LoginPage = ({ onLogin }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
@@ -78,6 +78,6 @@ function LoginPage({ onLogin }) {
       </div>
     </div>
   );
-}
+};
 
 export default LoginPage;

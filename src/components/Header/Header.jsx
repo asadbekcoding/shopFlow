@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import style from "./Header.module.scss";
 
-const Header = ({ search, setSearch, onLogout, hiDark }) => {
+const Header = ({ search, setSearch, onLogout, hiDark, user }) => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -71,7 +71,7 @@ const Header = ({ search, setSearch, onLogout, hiDark }) => {
           </div>
           <div className={style["account_name"]}>
             <img src="/images/userAvatar.svg" alt="no-foto" />
-            <h3>Emily J.</h3>
+            <h3>{user ? user.firstName : "User"}</h3>
           </div>
           <div onClick={onLogout} className={style["logout"]}>
             <div className={style["logout_day"]}>
@@ -108,7 +108,7 @@ const Header = ({ search, setSearch, onLogout, hiDark }) => {
               <div className={style["line"]}></div>
               <div className={style["account_name"]}>
                 <img src="/images/userAvatar.svg" alt="no-foto" />
-                <h3>Emily J.</h3>
+                <h3>{user ? user.firstName : "User"}</h3>
               </div>
               <div onClick={hiDark} className={style["dark_mode"]}>
                 <div className={style["day"]}>

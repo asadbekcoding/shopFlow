@@ -7,7 +7,7 @@ import Footer from "../Footer/Footer";
 import Modal from "../Modal/Modal";
 import style from "./Container.module.scss";
 
-function Container({ onLogout }) {
+const Container = ({ onLogout, user }) => {
   const [products, setProducts] = useState([]);
   const [total, setTotal] = useState(0);
   const [search, setSearch] = useState("");
@@ -57,12 +57,13 @@ function Container({ onLogout }) {
 
   return (
     <div className={style["container"]}>
-      <Header
-        hiDark={hiDark}
-        search={search}
-        setSearch={setSearch}
-        onLogout={onLogout}
-      />
+    <Header
+      hiDark={hiDark}
+      search={search}
+      setSearch={setSearch}
+      onLogout={onLogout}
+      user={user}
+    />
 
       {loading ? (
         <p className={style["loading"]}>Loading...</p>

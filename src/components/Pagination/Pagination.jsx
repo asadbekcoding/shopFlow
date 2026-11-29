@@ -1,6 +1,6 @@
 import style from "./Pagination.module.scss";
 
-function Pagination({ page, setPage, total, limit }) {
+const Pagination = ({ page, setPage, total, limit }) => {
   const totalPages = Math.ceil(total / limit);
 
   if (totalPages <= 1) return null;
@@ -60,6 +60,6 @@ function Pagination({ page, setPage, total, limit }) {
       </p>
     </div>
   );
-}
+};
 
 export default Pagination;
