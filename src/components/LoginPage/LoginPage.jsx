@@ -18,9 +18,8 @@ function LoginPage({ onLogin }) {
         username,
         password,
       });
-      localStorage.setItem("token", res.data.accessToken);
-      localStorage.setItem("user", JSON.stringify(res.data));
-      onLogin();
+      document.cookie = `token=${res.data.accessToken}; path=/; max-age=86400`;
+      onLogin(res.data);
     } catch (error) {
       setErr("Login yoki parol xato!");
     }
@@ -70,11 +69,12 @@ function LoginPage({ onLogin }) {
             {loading ? "Kuting..." : "Kirish"}
           </button>
         </form>
+
         <div className={style["demo_info"]}>
-
-          <span>Test akkaunt: <br /> </span> <b>login: emilys</b> <br /> <b>parol: emilyspass</b>
-
-          </div>
+          <span>Test akkaunt: <br /></span>
+          <b>login: emilys</b> <br />
+          <b>parol: emilyspass</b>
+        </div>
       </div>
     </div>
   );

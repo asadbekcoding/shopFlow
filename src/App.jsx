@@ -1,18 +1,20 @@
 import { useState } from "react";
 import Container from "./components/Container/Container";
 import LoginPage from "./components/LoginPage/LoginPage";
-import './style/style.scss'
+import "./style/style.scss";
 
 function App() {
-  const [isLogin, setIsLogin] = useState(localStorage.getItem("token") ? true : false);
+  const [isLogin, setIsLogin] = useState(document.cookie.includes("token="));
+  const [user, setUser] = useState(null);
 
-  function login() {
+  function login(userData) {
+    setUser(userData);
     setIsLogin(true);
   }
 
   function logout() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    document.cookie = "token=; max-age=0; path=/";
+    setUser(null);
     setIsLogin(false);
   }
 
@@ -20,7 +22,7 @@ function App() {
     return <LoginPage onLogin={login} />;
   }
 
-  return <Container onLogout={logout} />;
+  return <Container onLogout={logout} user={user} />;
 }
 
 export default App;
